@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon affiche Yaatal Centenaire</title>
+<meta property="og:title" content="Crée ton affiche · Yaatal Centenaire">
+<meta property="og:description" content="Ta photo, ton nom : ton affiche « Je serai au Yaatal Centenaire », samedi 2 janvier 2027 à Guédiawaye.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<meta name="claude:search" content="Générateur d'affiche personnalisée pour le Yaatal Centenaire : on importe sa photo, on écrit son nom, on choisit une couleur (bleu, vert ou nuit), puis on télécharge son affiche « Je serai au Yaatal Centenaire ». Ressemble à un créateur de badge ou de photo de profil pour un événement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071a4a;--bg2:#0b2a72;--ink:#f3f6ff;--mut:#b9c6e8;--gold:#f2c14e;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1d63d0 0%,var(--bg2) 45%,var(--bg) 100%) fixed;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:1100px;margin:auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:780px){.app{grid-template-columns:minmax(0,1fr);gap:18px}}
+header{grid-column:1/-1}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:900}
+h1 span{color:var(--gold)}
+.sub{margin:0;color:var(--mut)}
+.prev{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);touch-action:none;cursor:grab;background:#0b2a72}
+.prev canvas{display:block;width:100%;height:auto}
+.hintp{position:absolute;left:50%;top:46%;transform:translateX(-50%);background:rgba(3,15,50,.75);padding:6px 12px;border-radius:99px;font-size:13px;white-space:nowrap}
+.panel{display:flex;flex-direction:column;gap:18px}
+.step{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step h2{font-size:15px;margin:0 0 10px;font-weight:800;display:flex;gap:10px;align-items:center}
+.step h2 b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0b1e55;font-size:14px}
+.file{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:12px;background:#fff;color:#0b2466;font-weight:800;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.txt{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);padding:0 14px;font-size:18px;font-weight:800;text-transform:uppercase}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px;border:2px solid #fff}
+.seg button{min-height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);background:rgba(242,193,78,.15)}
+.zoom{display:flex;align-items:center;gap:10px}.zoom input{flex:1;accent-color:var(--gold);height:44px}
+.dl{min-height:58px;border:0;border-radius:14px;background:linear-gradient(#ffe48f,#f2b733);color:#0b1e55;font-weight:900;font-size:18px;cursor:pointer;box-shadow:0 8px 24px rgba(242,183,51,.35)}
+.dl:disabled,.dl2:disabled{opacity:.5;cursor:not-allowed}
+.dl2{min-height:48px;border-radius:14px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-weight:800;cursor:pointer;margin-top:-8px}
+.msg{font-size:14px;color:var(--mut);margin:8px 0 0;min-height:1.4em}
+.out{display:none;margin-top:12px}.out img{width:100%;border-radius:10px}
+.small{font-size:13px;color:var(--mut);margin:6px 0 0}
+</style>
+<div class="app">
+<header>
+  <h1>Crée ton affiche <span>Yaatal Centenaire</span></h1>
+  <p class="sub">Ta photo, ton nom, et c'est prêt à partager. Samedi 2 janvier 2027 · Guédiawaye.</p>
+</header>
+<div>
+  <div class="prev" id="prev"><canvas id="cv" width="2883" height="3840"></canvas><div class="hintp" id="hintp" hidden>Fais glisser ta photo pour la placer</div></div>
+</div>
+<div class="panel">
+  <div class="step"><h2><b>1</b>Ta photo</h2>
+    <label class="file"><input type="file" id="file" accept="image/*">Choisir une photo</label>
+    <p class="small">De face, bien éclairée, avec les épaules visibles. Ta photo reste sur ton téléphone : rien n'est envoyé.</p></div>
+  <div class="step"><h2><b>2</b>Ton nom</h2>
+    <input class="txt" id="name" maxlength="28" placeholder="Prénom Nom" autocomplete="name"></div>
+  <div class="step"><h2><b>3</b>La couleur</h2>
+    <div class="seg"><button id="b-bleu" aria-pressed="true"><i class="sw" style="background:#1a6fd6"></i>Bleu</button><button id="b-vert" aria-pressed="false"><i class="sw" style="background:#14855a"></i>Vert</button><button id="b-nuit" aria-pressed="false"><i class="sw" style="background:#14245e"></i>Nuit</button></div></div>
+  <div class="step"><h2><b>4</b>Ajuster la photo</h2>
+    <div class="zoom"><span aria-hidden="true">−</span><input type="range" id="zoom" min="100" max="300" value="100" aria-label="Zoom de la photo"><span aria-hidden="true">+</span></div>
+    <p class="small">Agrandis, puis fais glisser la photo dans le cadre.</p></div>
+  <button class="dl" id="dl" disabled>Télécharger mon affiche HD</button>
+  <button class="dl2" id="dl2" disabled>Version pour WhatsApp</button>
+  <p class="msg" id="msg">Choisis d'abord ta photo.</p>
+  <div class="out" id="out"><p class="small">Appuie longuement sur l'affiche (ou clic droit) puis « Enregistrer l'image ». Sur WhatsApp, envoie-la comme Document ou avec le bouton HD pour qu'elle reste nette.</p><img id="outimg" alt="Ton affiche"></div>
+</div>
+</div>
+<script>
+{
+const S=3,P={x:588,y:398,w:262,h:424,r:26,ang:-4},NAME={cx:725,cy:808,max:236};
+const pcx=P.x+P.w/2,pcy=P.y+P.h/2;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),msg=document.getElementById('msg'),dl=document.getElementById('dl'),dl2=document.getElementById('dl2');
+const C=['bleu','vert','nuit'],tpl={};for(const c of C){tpl[c]=new Image();tpl[c].src=c+'.webp'}
+let style='bleu',photo=null,zoom=1,ox=0,oy=0,downloads=null;
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.save();ctx.scale(S,S);ctx.translate(pcx,pcy);ctx.rotate(P.ang*Math.PI/180);ctx.translate(-pcx,-pcy);
+  rr(ctx,P.x-2,P.y-2,P.w+4,P.h+4,P.r);ctx.clip();
+  if(photo){const k=Math.max(P.w/photo.width,P.h/photo.height)*zoom,pw=photo.width*k,ph=photo.height*k;
+    ctx.drawImage(photo,pcx-pw/2+ox,pcy-ph/2+oy,pw,ph)}
+  else{const g=ctx.createLinearGradient(0,P.y,0,P.y+P.h);g.addColorStop(0,'#dee9f8');g.addColorStop(1,'#a8c4ec');ctx.fillStyle=g;ctx.fillRect(P.x-4,P.y-4,P.w+8,P.h+8);
+    ctx.fillStyle='#7896c8';ctx.beginPath();ctx.arc(pcx,pcy-40,48,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(pcx,pcy+130,105,95,0,0,7);ctx.fill();
+    ctx.fillStyle='#46649f';ctx.font='800 18px Montserrat';ctx.textAlign='center';ctx.fillText('TA PHOTO',pcx,P.y+60)}
+  ctx.restore();
+  if(tpl[style].complete&&tpl[style].naturalWidth)ctx.drawImage(tpl[style],0,0,cv.width,cv.height);
+  const n=(document.getElementById('name').value.trim()||'PRÉNOM NOM').toUpperCase();
+  let fs=24;do{ctx.font=`900 ${fs*S}px Montserrat`;if(ctx.measureText(n).width<=NAME.max*S)break;fs--}while(fs>13);
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,NAME.cx*S,NAME.cy*S+S);
+  dl.disabled=dl2.disabled=!photo;
+  msg.textContent=photo?(document.getElementById('name').value.trim()?'Ton affiche est prête.':'Écris ton nom.'):'Choisis d\'abord ta photo.';
+  document.getElementById('out').style.display='none'}
+for(const c of C)tpl[c].onload=draw;
+document.fonts&&document.fonts.load('900 24px Montserrat').then(draw);
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{photo=im;zoom=1;ox=0;oy=0;document.getElementById('zoom').value=100;document.getElementById('hintp').hidden=false;draw()};
+  im.onerror=()=>{msg.textContent='Cette image ne peut pas être lue. Essaie une photo JPG ou PNG.'};im.src=u};
+document.getElementById('name').oninput=draw;
+for(const c of C)document.getElementById('b-'+c).onclick=()=>{style=c;for(const t of C)document.getElementById('b-'+t).setAttribute('aria-pressed',t==c);draw()};
+document.getElementById('zoom').oninput=e=>{zoom=e.target.value/100;draw()};
+const prev=document.getElementById('prev');let dr=null;
+prev.addEventListener('pointerdown',e=>{if(!photo)return;dr={x:e.clientX,y:e.clientY,ox,oy,k:961/prev.clientWidth};prev.setPointerCapture(e.pointerId);document.getElementById('hintp').hidden=true});
+prev.addEventListener('pointermove',e=>{if(!dr)return;ox=dr.ox+(e.clientX-dr.x)*dr.k;oy=dr.oy+(e.clientY-dr.y)*dr.k;draw()});
+prev.addEventListener('pointerup',()=>dr=null);prev.addEventListener('pointercancel',()=>dr=null);
+function fname(sfx){const n=document.getElementById('name').value.trim().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');return 'Affiche-Yaatal-Centenaire'+(n?'-'+n:'')+sfx+'.jpg'}
+async function give(canvas,q,sfx){canvas.toBlob(async b=>{if(!b){msg.textContent='Erreur, réessaie.';return}
+  if(downloads){try{await downloads.save({filename:fname(sfx),data:b});msg.textContent='Affiche téléchargée !';return}
+    catch(e){if(e&&e.code=='declined'){msg.textContent='Téléchargement annulé.';return}if(e&&e.code=='rate_limited'){msg.textContent='Patiente un instant puis réessaie.';return}}}
+  const url=URL.createObjectURL(b);
+  if(!window.claude){const a=document.createElement('a');a.href=url;a.download=fname(sfx);document.body.append(a);a.click();a.remove()}
+  const im=document.getElementById('outimg');im.src=url;document.getElementById('out').style.display='block';
+  msg.textContent='Ton affiche est juste en dessous.';im.scrollIntoView({behavior:'smooth',block:'center'})},'image/jpeg',q)}
+dl.onclick=()=>give(cv,0.95,'-HD');
+dl2.onclick=()=>{const c=document.createElement('canvas');c.width=1200;c.height=1600;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,1200,1600);give(c,0.95,'-WhatsApp')};
+draw();
+(async()=>{try{downloads=window.claude?await window.claude.use('downloads'):null}catch(e){downloads=null}})();
+}
+</script>
+</body>
+</html>
