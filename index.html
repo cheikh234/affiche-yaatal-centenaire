@@ -31,10 +31,12 @@ header{grid-column:1/-1}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:900}
 h1 span{color:var(--gold)}
 .sub{margin:0;color:var(--mut)}
-.prev{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);touch-action:none;cursor:grab;background:#0b2a72}
+.prev{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);background:#0b2a72}
 .prev canvas{display:block;width:100%;height:auto}
-.hintp[hidden]{display:none}
-.hintp{position:absolute;left:50%;top:46%;transform:translateX(-50%);background:rgba(3,15,50,.75);padding:6px 12px;border-radius:99px;font-size:13px;white-space:nowrap}
+.hintp[hidden],#grab[hidden]{display:none}
+#grab{position:absolute;left:61.19%;top:31.09%;width:27.26%;height:33.13%;transform:rotate(-4deg);border-radius:6%;touch-action:none;cursor:grab;outline:2px dashed rgba(255,255,255,.0);transition:outline-color .2s}
+#grab:hover,#grab.on{outline-color:rgba(255,210,74,.9)}
+.hintp{position:absolute;left:74.8%;top:60%;transform:translateX(-50%);pointer-events:none;background:rgba(3,15,50,.75);padding:6px 12px;border-radius:99px;font-size:13px;white-space:nowrap}
 .panel{display:flex;flex-direction:column;gap:18px}
 .step{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:16px}
 .step h2{font-size:15px;margin:0 0 10px;font-weight:800;display:flex;gap:10px;align-items:center}
@@ -59,7 +61,7 @@ h1 span{color:var(--gold)}
   <p class="sub">Ta photo, ton nom, et c'est prêt à partager. Samedi 2 janvier 2027 · Guédiawaye.</p>
 </header>
 <div>
-  <div class="prev" id="prev"><canvas id="cv" width="961" height="1280"></canvas><div class="hintp" id="hintp" hidden>Fais glisser ta photo pour la placer</div></div>
+  <div class="prev" id="prev"><canvas id="cv" width="961" height="1280"></canvas><div id="grab" hidden></div><div class="hintp" id="hintp" hidden>Fais glisser ta photo dans le cadre pour la placer</div></div>
 </div>
 <div class="panel">
   <div class="step"><h2><b>1</b>Ta photo</h2>
@@ -71,7 +73,8 @@ h1 span{color:var(--gold)}
     <div class="seg"><button id="b-bleu" aria-pressed="true"><i class="sw" style="background:#1a6fd6"></i>Bleu</button><button id="b-vert" aria-pressed="false"><i class="sw" style="background:#14855a"></i>Vert</button><button id="b-nuit" aria-pressed="false"><i class="sw" style="background:#14245e"></i>Nuit</button></div></div>
   <div class="step"><h2><b>4</b>Ajuster la photo</h2>
     <div class="zoom"><span aria-hidden="true">−</span><input type="range" id="zoom" min="100" max="300" value="100" aria-label="Zoom de la photo"><span aria-hidden="true">+</span></div>
-    <p class="small">Agrandis, puis fais glisser la photo dans le cadre.</p></div>
+    <p class="small">Agrandis avec le curseur, puis fais glisser ta photo <b>à l'intérieur du cadre</b>. Ailleurs sur l'affiche, la page défile normalement.</p>
+    <button class="dl2" id="reset" style="margin-top:10px;width:100%">Recentrer la photo</button></div>
   <button class="dl" id="dl" disabled>Télécharger mon affiche HD</button>
   <button class="dl2" id="dl2" disabled>Version pour WhatsApp</button>
   <p class="msg" id="msg">Choisis d'abord ta photo.</p>
@@ -121,15 +124,15 @@ async function build(){const my=++job;
 for(const c of C)tpl[c].onload=draw;
 document.fonts&&document.fonts.load('900 24px Montserrat').then(draw).catch(()=>{});
 document.getElementById('file').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{photo=im;zoom=1;ox=0;oy=0;document.getElementById('zoom').value=100;document.getElementById('hintp').hidden=false;draw()};
+  im.onload=()=>{photo=im;zoom=1;ox=0;oy=0;document.getElementById('zoom').value=100;document.getElementById('hintp').hidden=false;grab.hidden=false;draw()};
   im.onerror=()=>{msg.textContent='Cette image ne peut pas être lue. Essaie une photo JPG ou PNG.'};im.src=u};
 document.getElementById('name').addEventListener('input',draw);
 for(const c of C)document.getElementById('b-'+c).onclick=()=>{style=c;for(const t of C)document.getElementById('b-'+t).setAttribute('aria-pressed',t==c);draw()};
 document.getElementById('zoom').addEventListener('input',e=>{zoom=e.target.value/100;draw()});
-const prev=document.getElementById('prev');let dr=null;
-prev.addEventListener('pointerdown',e=>{if(!photo)return;e.preventDefault();dr={x:e.clientX,y:e.clientY,ox,oy,k:961/prev.clientWidth};try{prev.setPointerCapture(e.pointerId)}catch(_){}document.getElementById('hintp').hidden=true});
-prev.addEventListener('pointermove',e=>{if(!dr)return;e.preventDefault();ox=dr.ox+(e.clientX-dr.x)*dr.k;oy=dr.oy+(e.clientY-dr.y)*dr.k;draw()});
-for(const ev of ['pointerup','pointercancel','pointerleave'])prev.addEventListener(ev,()=>dr=null);
+const prev=document.getElementById('prev'),grab=document.getElementById('grab');let dr=null;
+grab.addEventListener('pointerdown',e=>{if(!photo)return;e.preventDefault();grab.classList.add('on');dr={x:e.clientX,y:e.clientY,ox,oy,k:961/prev.clientWidth};try{grab.setPointerCapture(e.pointerId)}catch(_){}document.getElementById('hintp').hidden=true});
+grab.addEventListener('pointermove',e=>{if(!dr)return;e.preventDefault();ox=dr.ox+(e.clientX-dr.x)*dr.k;oy=dr.oy+(e.clientY-dr.y)*dr.k;draw()});
+for(const ev of ['pointerup','pointercancel'])grab.addEventListener(ev,()=>{dr=null;grab.classList.remove('on')});
 function fname(sfx){const n=document.getElementById('name').value.trim().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');return 'Affiche-Yaatal-Centenaire'+(n?'-'+n:'')+sfx+'.jpg'}
 function showBelow(b){const im=document.getElementById('outimg');im.src=URL.createObjectURL(b);document.getElementById('out').style.display='block'}
 function give(b,sfx){
@@ -140,6 +143,7 @@ function give(b,sfx){
     navigator.share({files:[file]}).then(()=>{msg.textContent='Choisis « Enregistrer l\'image » pour la mettre dans tes photos.'}).catch(()=>{msg.textContent='Ton affiche est juste en dessous : appuie longuement dessus puis « Enregistrer dans Photos ».'});return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
   msg.textContent='Affiche téléchargée. Elle est aussi juste en dessous.'}
+document.getElementById('reset').onclick=()=>{zoom=1;ox=0;oy=0;document.getElementById('zoom').value=100;draw()};
 dl.onclick=()=>give(blobs.hd,'-HD');
 dl2.onclick=()=>give(blobs.wa,'-WhatsApp');
 draw();
