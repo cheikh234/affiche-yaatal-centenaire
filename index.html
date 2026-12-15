@@ -33,6 +33,7 @@ h1 span{color:var(--gold)}
 .sub{margin:0;color:var(--mut)}
 .prev{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);touch-action:none;cursor:grab;background:#0b2a72}
 .prev canvas{display:block;width:100%;height:auto}
+.hintp[hidden]{display:none}
 .hintp{position:absolute;left:50%;top:46%;transform:translateX(-50%);background:rgba(3,15,50,.75);padding:6px 12px;border-radius:99px;font-size:13px;white-space:nowrap}
 .panel{display:flex;flex-direction:column;gap:18px}
 .step{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -58,7 +59,7 @@ h1 span{color:var(--gold)}
   <p class="sub">Ta photo, ton nom, et c'est prêt à partager. Samedi 2 janvier 2027 · Guédiawaye.</p>
 </header>
 <div>
-  <div class="prev" id="prev"><canvas id="cv" width="2883" height="3840"></canvas><div class="hintp" id="hintp" hidden>Fais glisser ta photo pour la placer</div></div>
+  <div class="prev" id="prev"><canvas id="cv" width="961" height="1280"></canvas><div class="hintp" id="hintp" hidden>Fais glisser ta photo pour la placer</div></div>
 </div>
 <div class="panel">
   <div class="step"><h2><b>1</b>Ta photo</h2>
@@ -74,56 +75,73 @@ h1 span{color:var(--gold)}
   <button class="dl" id="dl" disabled>Télécharger mon affiche HD</button>
   <button class="dl2" id="dl2" disabled>Version pour WhatsApp</button>
   <p class="msg" id="msg">Choisis d'abord ta photo.</p>
-  <div class="out" id="out"><p class="small">Appuie longuement sur l'affiche (ou clic droit) puis « Enregistrer l'image ». Sur WhatsApp, envoie-la comme Document ou avec le bouton HD pour qu'elle reste nette.</p><img id="outimg" alt="Ton affiche"></div>
+  <div class="out" id="out"><p class="small">Si le téléchargement ne démarre pas : appuie longuement sur l'affiche puis « Enregistrer dans Photos » (ou clic droit, « Enregistrer l'image »). Sur WhatsApp, envoie-la comme Document ou avec le bouton HD pour qu'elle reste nette.</p><img id="outimg" alt="Ton affiche"></div>
 </div>
 </div>
 <script>
 {
-const S=3,P={x:588,y:398,w:262,h:424,r:26,ang:-4},NAME={cx:725,cy:808,max:236};
+const HD=3,P={x:588,y:398,w:262,h:424,r:26,ang:-4},NAME={cx:725,cy:808,max:236};
 const pcx=P.x+P.w/2,pcy=P.y+P.h/2;
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),msg=document.getElementById('msg'),dl=document.getElementById('dl'),dl2=document.getElementById('dl2');
-const C=['bleu','vert','nuit'],tpl={};for(const c of C){tpl[c]=new Image();tpl[c].src=c+'.webp'}
-let style='bleu',photo=null,zoom=1,ox=0,oy=0,downloads=null;
+const cv=document.getElementById('cv'),pctx=cv.getContext('2d'),msg=document.getElementById('msg'),dl=document.getElementById('dl'),dl2=document.getElementById('dl2');
+const C=['bleu','vert','nuit'],tpl={};for(const c of C){tpl[c]=new Image();tpl[c].decoding='async';tpl[c].src=c+'.webp'}
+let style='bleu',photo=null,zoom=1,ox=0,oy=0,downloads=null,blobs={},job=0,timer=null,raf=0;
+const PS=(window.devicePixelRatio||1)>1?2:1;cv.width=961*PS;cv.height=1280*PS;
+const touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function draw(){
-  ctx.clearRect(0,0,cv.width,cv.height);
+function nm(){return (document.getElementById('name').value.trim()||'PRÉNOM NOM').toUpperCase()}
+function render(ctx,S){
+  ctx.clearRect(0,0,961*S,1280*S);
   ctx.save();ctx.scale(S,S);ctx.translate(pcx,pcy);ctx.rotate(P.ang*Math.PI/180);ctx.translate(-pcx,-pcy);
   rr(ctx,P.x-2,P.y-2,P.w+4,P.h+4,P.r);ctx.clip();
   if(photo){const k=Math.max(P.w/photo.width,P.h/photo.height)*zoom,pw=photo.width*k,ph=photo.height*k;
     ctx.drawImage(photo,pcx-pw/2+ox,pcy-ph/2+oy,pw,ph)}
   else{const g=ctx.createLinearGradient(0,P.y,0,P.y+P.h);g.addColorStop(0,'#dee9f8');g.addColorStop(1,'#a8c4ec');ctx.fillStyle=g;ctx.fillRect(P.x-4,P.y-4,P.w+8,P.h+8);
-    ctx.fillStyle='#7896c8';ctx.beginPath();ctx.arc(pcx,pcy-40,48,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(pcx,pcy+130,105,95,0,0,7);ctx.fill();
-    ctx.fillStyle='#46649f';ctx.font='800 18px Montserrat';ctx.textAlign='center';ctx.fillText('TA PHOTO',pcx,P.y+60)}
+    ctx.fillStyle='#7896c8';ctx.beginPath();ctx.arc(pcx,pcy-40,48,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(pcx,pcy+130,105,95,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#46649f';ctx.font='800 18px Montserrat, sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('TA PHOTO',pcx,P.y+60)}
   ctx.restore();
-  if(tpl[style].complete&&tpl[style].naturalWidth)ctx.drawImage(tpl[style],0,0,cv.width,cv.height);
-  const n=(document.getElementById('name').value.trim()||'PRÉNOM NOM').toUpperCase();
-  let fs=24;do{ctx.font=`900 ${fs*S}px Montserrat`;if(ctx.measureText(n).width<=NAME.max*S)break;fs--}while(fs>13);
-  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,NAME.cx*S,NAME.cy*S+S);
-  dl.disabled=dl2.disabled=!photo;
-  msg.textContent=photo?(document.getElementById('name').value.trim()?'Ton affiche est prête.':'Écris ton nom.'):'Choisis d\'abord ta photo.';
-  document.getElementById('out').style.display='none'}
+  const t=tpl[style];if(t.complete&&t.naturalWidth)ctx.drawImage(t,0,0,961*S,1280*S);
+  const n=nm();let fs=24;do{ctx.font=`900 ${fs*S}px Montserrat, sans-serif`;if(ctx.measureText(n).width<=NAME.max*S)break;fs--}while(fs>13);
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,NAME.cx*S,NAME.cy*S+S)}
+function status(){
+  if(!photo){msg.textContent='Choisis d\'abord ta photo.';return}
+  if(!blobs.hd){msg.textContent='Préparation de ton affiche HD…';return}
+  msg.textContent=document.getElementById('name').value.trim()?'Ton affiche est prête.':'Écris ton nom.'}
+function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{render(pctx,PS);status()});
+  blobs={};dl.disabled=dl2.disabled=true;document.getElementById('out').style.display='none';
+  clearTimeout(timer);if(photo)timer=setTimeout(build,600)}
+function toBlob(c,q){return new Promise(r=>c.toBlob(r,'image/jpeg',q))}
+async function build(){const my=++job;
+  let c=document.createElement('canvas');c.width=961*HD;c.height=1280*HD;render(c.getContext('2d'),HD);
+  const hd=await toBlob(c,0.93);if(my!==job){c.width=c.height=0;return}
+  const w=document.createElement('canvas');w.width=1200;w.height=1600;const x=w.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,1200,1600);
+  c.width=c.height=0;c=null;
+  const wa=await toBlob(w,0.95);w.width=w.height=0;if(my!==job)return;
+  if(!hd||!wa){msg.textContent='Ton appareil n\'a pas pu préparer l\'image. Réessaie avec une photo plus petite.';return}
+  blobs={hd,wa};dl.disabled=dl2.disabled=false;status()}
 for(const c of C)tpl[c].onload=draw;
-document.fonts&&document.fonts.load('900 24px Montserrat').then(draw);
-document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+document.fonts&&document.fonts.load('900 24px Montserrat').then(draw).catch(()=>{});
+document.getElementById('file').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{photo=im;zoom=1;ox=0;oy=0;document.getElementById('zoom').value=100;document.getElementById('hintp').hidden=false;draw()};
   im.onerror=()=>{msg.textContent='Cette image ne peut pas être lue. Essaie une photo JPG ou PNG.'};im.src=u};
-document.getElementById('name').oninput=draw;
+document.getElementById('name').addEventListener('input',draw);
 for(const c of C)document.getElementById('b-'+c).onclick=()=>{style=c;for(const t of C)document.getElementById('b-'+t).setAttribute('aria-pressed',t==c);draw()};
-document.getElementById('zoom').oninput=e=>{zoom=e.target.value/100;draw()};
+document.getElementById('zoom').addEventListener('input',e=>{zoom=e.target.value/100;draw()});
 const prev=document.getElementById('prev');let dr=null;
-prev.addEventListener('pointerdown',e=>{if(!photo)return;dr={x:e.clientX,y:e.clientY,ox,oy,k:961/prev.clientWidth};prev.setPointerCapture(e.pointerId);document.getElementById('hintp').hidden=true});
-prev.addEventListener('pointermove',e=>{if(!dr)return;ox=dr.ox+(e.clientX-dr.x)*dr.k;oy=dr.oy+(e.clientY-dr.y)*dr.k;draw()});
-prev.addEventListener('pointerup',()=>dr=null);prev.addEventListener('pointercancel',()=>dr=null);
+prev.addEventListener('pointerdown',e=>{if(!photo)return;e.preventDefault();dr={x:e.clientX,y:e.clientY,ox,oy,k:961/prev.clientWidth};try{prev.setPointerCapture(e.pointerId)}catch(_){}document.getElementById('hintp').hidden=true});
+prev.addEventListener('pointermove',e=>{if(!dr)return;e.preventDefault();ox=dr.ox+(e.clientX-dr.x)*dr.k;oy=dr.oy+(e.clientY-dr.y)*dr.k;draw()});
+for(const ev of ['pointerup','pointercancel','pointerleave'])prev.addEventListener(ev,()=>dr=null);
 function fname(sfx){const n=document.getElementById('name').value.trim().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');return 'Affiche-Yaatal-Centenaire'+(n?'-'+n:'')+sfx+'.jpg'}
-async function give(canvas,q,sfx){canvas.toBlob(async b=>{if(!b){msg.textContent='Erreur, réessaie.';return}
-  if(downloads){try{await downloads.save({filename:fname(sfx),data:b});msg.textContent='Affiche téléchargée !';return}
-    catch(e){if(e&&e.code=='declined'){msg.textContent='Téléchargement annulé.';return}if(e&&e.code=='rate_limited'){msg.textContent='Patiente un instant puis réessaie.';return}}}
-  const url=URL.createObjectURL(b);
-  if(!window.claude){const a=document.createElement('a');a.href=url;a.download=fname(sfx);document.body.append(a);a.click();a.remove()}
-  const im=document.getElementById('outimg');im.src=url;document.getElementById('out').style.display='block';
-  msg.textContent='Ton affiche est juste en dessous.';im.scrollIntoView({behavior:'smooth',block:'center'})},'image/jpeg',q)}
-dl.onclick=()=>give(cv,0.95,'-HD');
-dl2.onclick=()=>{const c=document.createElement('canvas');c.width=1200;c.height=1600;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,1200,1600);give(c,0.95,'-WhatsApp')};
+function showBelow(b){const im=document.getElementById('outimg');im.src=URL.createObjectURL(b);document.getElementById('out').style.display='block'}
+function give(b,sfx){
+  if(!b)return;const name=fname(sfx);showBelow(b);
+  if(downloads){downloads.save({filename:name,data:b}).then(()=>{msg.textContent='Affiche téléchargée !'}).catch(e=>{msg.textContent=e&&e.code=='declined'?'Téléchargement annulé.':'Ton affiche est juste en dessous : appuie longuement dessus pour l\'enregistrer.'});return}
+  let file=null;try{file=new File([b],name,{type:'image/jpeg'})}catch(_){}
+  if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file]}).then(()=>{msg.textContent='Choisis « Enregistrer l\'image » pour la mettre dans tes photos.'}).catch(()=>{msg.textContent='Ton affiche est juste en dessous : appuie longuement dessus puis « Enregistrer dans Photos ».'});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
+  msg.textContent='Affiche téléchargée. Elle est aussi juste en dessous.'}
+dl.onclick=()=>give(blobs.hd,'-HD');
+dl2.onclick=()=>give(blobs.wa,'-WhatsApp');
 draw();
 (async()=>{try{downloads=window.claude?await window.claude.use('downloads'):null}catch(e){downloads=null}})();
 }
