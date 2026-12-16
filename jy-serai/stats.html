@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Statistiques · J'y serai !</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#07102b);--card:light-dark(#fff,#101b3f);--ink:light-dark(#0a1e5a,#eaf0ff);--mut:light-dark(#53618a,#a3b0d6);--line:light-dark(#d9e2f2,#24325e)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}
+.box{width:min(520px,100%);display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:26px;font-weight:900}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.n{font-size:56px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.l{color:var(--mut);font-weight:700}
+.a .n{color:#0b8a55}
+.note{color:var(--mut);font-size:13px;margin:0}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>J'y serai ! · statistiques</h1>
+  <div class="card a"><div class="n" id="affiches">…</div><div class="l">personnes ont téléchargé leur affiche</div></div>
+  <div class="card"><div class="n" id="visites">…</div><div class="l">visites de la page</div></div>
+  <p class="note" id="maj">Chargement…</p>
+  <p class="note">Une personne qui télécharge plusieurs fois avec le même nom n'est comptée qu'une fois (par visite). Le comptage a commencé le 15 décembre 2026. Mise à jour automatique toutes les 30 secondes.</p>
+</div>
+<script>
+const NS='https://abacus.jasoncameron.dev/get/jyserai-centenaire-2027/';
+async function lire(k){const el=document.getElementById(k);
+  try{const r=await fetch(NS+k);if(r.status===404){el.textContent='0';return true}const j=await r.json();el.textContent=Number(j.value||0).toLocaleString('fr-FR');return true}
+  catch(e){el.textContent='?';return false}}
+async function maj(){const ok=(await Promise.all([lire('affiches'),lire('visites')])).every(Boolean);
+  document.getElementById('maj').textContent=ok?'Mis à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'Le compteur ne répond pas pour le moment. Réessaie plus tard.'}
+maj();setInterval(maj,30000);
+</script>
+</body>
+</html>

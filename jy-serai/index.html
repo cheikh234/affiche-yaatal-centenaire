@@ -144,7 +144,12 @@ function give(b,sfx){if(!b)return;const name=fname(sfx);showBelow(b);
   if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).then(()=>{msg.textContent='Choisis « Enregistrer l\'image » pour la mettre dans tes photos.'}).catch(()=>{msg.textContent='Ton affiche est juste en dessous : appuie longuement dessus puis « Enregistrer ».'});return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
   msg.textContent='Affiche téléchargée. Elle est aussi juste en dessous.'}
-dl.onclick=()=>give(blobs.hd,'-HD');
+dl.onclick=()=>{give(blobs.hd,'-HD');compte('affiches')};
+// Compteur anonyme (aucune photo ni aucun nom envoyé) : +1 par personne qui télécharge, +1 par visite
+const CNT='https://abacus.jasoncameron.dev/hit/jyserai-centenaire-2027/';
+function compte(k){try{const n=$('name').value.trim().toUpperCase(),key='cpt-'+k,done=JSON.parse(sessionStorage.getItem(key)||'[]');
+  if(k==='affiches'&&done.includes(n))return;fetch(CNT+k,{mode:'cors'}).catch(()=>{});done.push(n);sessionStorage.setItem(key,JSON.stringify(done))}catch(e){}}
+try{if(!sessionStorage.getItem('cpt-visites')){compte('visites')}}catch(e){}
 draw();
 (async()=>{try{downloads=window.claude?await window.claude.use('downloads'):null}catch(e){downloads=null}})();
 }
