@@ -69,8 +69,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
       <div class="step" id="adj" hidden><b>Ajuster</b><div class="row"><span class="note">−</span><input type="range" id="zoom" min="100" max="300" value="100" aria-label="Zoom"><span class="note">+</span></div><button class="btn ghost" id="reset">Recentrer la photo</button></div>
       <div class="step"><b><span class="n">2</span>Ton nom</b><input type="text" id="name" maxlength="32" placeholder="PRÉNOM NOM" autocomplete="name"></div>
       <div class="step"><b><span class="n">3</span>Télécharger</b>
-        <button class="btn main" id="dl2" disabled>Version WhatsApp</button>
-        <button class="btn sec" id="dl" disabled>Version HD (impression)</button>
+        <button class="btn main" id="dl" disabled>Télécharger mon affiche (HD)</button>
         <p class="msg" id="msg" aria-live="polite"></p>
         <p class="note">Ta photo reste sur ton téléphone : elle n'est envoyée nulle part.</p></div>
     </div>
@@ -81,7 +80,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 // Repères en pixels du cadre d'origine (930 × 895)
 const FW=930,FH=895,HD=3,WIN={x:102,y:0,w:748,h:715},PLATE={x0:25,y0:650,x1:350,y1:707};
 const $=id=>document.getElementById(id);
-const cv=$('cv'),pctx=cv.getContext('2d'),msg=$('msg'),dl=$('dl'),dl2=$('dl2'),grab=$('grab'),prev=$('prev');
+const cv=$('cv'),pctx=cv.getContext('2d'),msg=$('msg'),dl=$('dl'),grab=$('grab'),prev=$('prev');
 const PS=(window.devicePixelRatio||1)>1?2:1;cv.width=FW*PS;cv.height=FH*PS;
 const touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
 const frame=new Image();frame.decoding='async';frame.src='cadre-v3.webp';
@@ -116,16 +115,14 @@ function status(){
   if(!$('name').value.trim()){msg.textContent='Écris ton nom.';return}
   msg.textContent=blobs.hd?'Ton affiche est prête !':'Préparation de ton affiche…'}
 function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{render(pctx,PS);status()});
-  blobs={};dl.disabled=dl2.disabled=true;$('out').style.display='none';
+  blobs={};dl.disabled=true;$('out').style.display='none';
   clearTimeout(timer);if(photo)timer=setTimeout(build,600)}
 function toBlob(c,q){return new Promise(r=>c.toBlob(r,'image/jpeg',q))}
 async function build(){const my=++job;
   let c=document.createElement('canvas');c.width=FW*HD;c.height=FH*HD;render(c.getContext('2d'),HD);
-  const hd=await toBlob(c,.93);if(my!==job){c.width=c.height=0;return}
-  const w=document.createElement('canvas');w.width=1600;w.height=Math.round(1600*FH/FW);const x=w.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,w.width,w.height);
-  c.width=c.height=0;c=null;const wa=await toBlob(w,.94);w.width=w.height=0;if(my!==job)return;
-  if(!hd||!wa){msg.textContent='Ton appareil n\'a pas pu préparer l\'image. Réessaie avec une photo plus petite.';return}
-  blobs={hd,wa};dl.disabled=dl2.disabled=false;status()}
+  const hd=await toBlob(c,.95);c.width=c.height=0;c=null;if(my!==job)return;
+  if(!hd){msg.textContent='Ton appareil n\'a pas pu préparer l\'image. Réessaie avec une photo plus petite.';return}
+  blobs={hd};dl.disabled=false;status()}
 frame.onload=draw;
 document.fonts&&document.fonts.load('800 30px Montserrat').then(draw).catch(()=>{});
 $('file').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=new Image();
@@ -147,7 +144,7 @@ function give(b,sfx){if(!b)return;const name=fname(sfx);showBelow(b);
   if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).then(()=>{msg.textContent='Choisis « Enregistrer l\'image » pour la mettre dans tes photos.'}).catch(()=>{msg.textContent='Ton affiche est juste en dessous : appuie longuement dessus puis « Enregistrer ».'});return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
   msg.textContent='Affiche téléchargée. Elle est aussi juste en dessous.'}
-dl.onclick=()=>give(blobs.hd,'-HD');dl2.onclick=()=>give(blobs.wa,'-WhatsApp');
+dl.onclick=()=>give(blobs.hd,'-HD');
 draw();
 (async()=>{try{downloads=window.claude?await window.claude.use('downloads'):null}catch(e){downloads=null}})();
 }
