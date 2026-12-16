@@ -84,7 +84,7 @@ const $=id=>document.getElementById(id);
 const cv=$('cv'),pctx=cv.getContext('2d'),msg=$('msg'),dl=$('dl'),dl2=$('dl2'),grab=$('grab'),prev=$('prev');
 const PS=(window.devicePixelRatio||1)>1?2:1;cv.width=FW*PS;cv.height=FH*PS;
 const touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
-const frame=new Image();frame.decoding='async';frame.src='cadre.webp';
+const frame=new Image();frame.decoding='async';frame.src='cadre-v3.webp';
 let photo=null,zoom=1,ox=0,oy=0,downloads=null,blobs={},job=0,timer=null,raf=0;
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function home(){zoom=1;ox=0;const k=Math.max(WIN.w/photo.width,WIN.h/photo.height),ph=photo.height*k;oy=ph>WIN.h?(ph-WIN.h)/2*.92:0;$('zoom').value=100}
