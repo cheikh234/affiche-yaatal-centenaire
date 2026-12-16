@@ -10,7 +10,7 @@
 <meta property="og:title" content="J'y serai ! · Crée ton affiche du Centenaire">
 <meta property="og:description" content="Ta photo dans le cadre, ton nom, et tu télécharges ton affiche. Samedi 2 janvier 2027 · Stade Amadou Barry, Guédiawaye.">
 <meta property="og:url" content="https://cheikh234.github.io/affiche-yaatal-centenaire/jy-serai/">
-<meta property="og:image" content="https://cheikh234.github.io/affiche-yaatal-centenaire/jy-serai/apercu-jy-serai-v3.jpg">
+<meta property="og:image" content="https://cheikh234.github.io/affiche-yaatal-centenaire/jy-serai/apercu-jy-serai-v4.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="1155">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
@@ -83,7 +83,7 @@ const $=id=>document.getElementById(id);
 const cv=$('cv'),pctx=cv.getContext('2d'),msg=$('msg'),dl=$('dl'),grab=$('grab'),prev=$('prev');
 const PS=(window.devicePixelRatio||1)>1?2:1;cv.width=FW*PS;cv.height=FH*PS;
 const touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
-const frame=new Image();frame.decoding='async';frame.src='cadre-v3.webp';
+const frame=new Image();frame.decoding='async';frame.src='cadre-v4.webp';
 let photo=null,zoom=1,ox=0,oy=0,downloads=null,blobs={},job=0,timer=null,raf=0;
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function home(){zoom=1;ox=0;const k=Math.max(WIN.w/photo.width,WIN.h/photo.height),ph=photo.height*k;oy=ph>WIN.h?(ph-WIN.h)/2*.92:0;$('zoom').value=100}
