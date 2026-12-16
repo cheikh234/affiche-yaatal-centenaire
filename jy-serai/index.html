@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J'y serai ! · Centenaire Cheikh A. Bamba</title>
+<meta name="description" content="Crée ton affiche « J'y serai ! » pour la célébration du Centenaire de Cheikh A. Bamba, samedi 2 janvier 2027 au Stade Amadou Barry de Guédiawaye : ta photo dans le cadre, ton nom, et tu télécharges.">
+<meta name="claude:search" content="Générateur d'affiche « J'y serai ! » du Centenaire international Cheikh A. Bamba Xarnubi : on importe sa photo, on écrit son nom, on télécharge l'affiche en HD ou pour WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="J'y serai ! · Crée ton affiche du Centenaire">
+<meta property="og:description" content="Ta photo dans le cadre, ton nom, et tu télécharges ton affiche. Samedi 2 janvier 2027 · Stade Amadou Barry, Guédiawaye.">
+<meta property="og:url" content="https://cheikh234.github.io/affiche-yaatal-centenaire/jy-serai/">
+<meta property="og:image" content="https://cheikh234.github.io/affiche-yaatal-centenaire/jy-serai/apercu-jy-serai.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="1155">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#07102b);--card:light-dark(#fff,#101b3f);--ink:light-dark(#0a1e5a,#eaf0ff);--mut:light-dark(#53618a,#a3b0d6);--line:light-dark(#d9e2f2,#24325e);--blue:#0b3fb3;--green:#0b8a55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #f2b733;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:clamp(24px,5vw,36px);line-height:1.1;margin:8px 0 4px;font-weight:900;letter-spacing:-.02em}
+h1 span{color:#d32626}
+.sub{color:var(--mut);margin:0 0 18px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.prev{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(5,20,70,.25);background:#fff;touch-action:auto}
+.prev canvas{display:block;width:100%;height:auto}
+#grab{position:absolute;left:10.97%;top:0;width:80.43%;height:79.9%;cursor:grab;touch-action:none}
+#grab.on{cursor:grabbing}
+.hint{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;pointer-events:none;white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.step{display:flex;flex-direction:column;gap:6px}
+.step b{font-size:14px}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;margin-right:6px}
+.file{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:2px dashed var(--line);font-weight:800;cursor:pointer;background:var(--bg)}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+input[type=text]{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-size:17px;font-weight:700;text-transform:uppercase}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.row{display:flex;gap:8px;align-items:center}
+.btn{min-height:50px;border:0;border-radius:12px;font-weight:800;cursor:pointer;padding:0 14px}
+.btn.main{background:var(--green);color:#fff}
+.btn.sec{background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);min-height:40px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{min-height:1.5em;margin:0;font-weight:700;color:var(--mut);font-size:14px}
+#out{display:none;margin-top:16px}
+#out img{width:100%;border-radius:12px}
+.note{font-size:12px;color:var(--mut);margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>J'y serai <span>!</span></h1>
+  <p class="sub">Crée ton affiche pour le Centenaire de Cheikh A. Bamba · samedi 2 janvier 2027 · Guédiawaye</p>
+  <div class="grid">
+    <div>
+      <div class="prev" id="prev"><canvas id="cv" width="930" height="895" aria-label="Aperçu de ton affiche"></canvas><div id="grab" hidden></div><div class="hint" id="hintp" hidden>Glisse pour placer ta photo</div></div>
+      <div id="out"><p class="note">Ton affiche (appuie longuement dessus pour l'enregistrer si le téléchargement ne démarre pas) :</p><img id="outimg" alt="Ton affiche terminée"></div>
+    </div>
+    <div class="panel">
+      <div class="step"><b><span class="n">1</span>Ta photo</b><label class="file"><span id="flab">Choisir une photo</span><input type="file" id="file" accept="image/*"></label></div>
+      <div class="step" id="adj" hidden><b>Ajuster</b><div class="row"><span class="note">−</span><input type="range" id="zoom" min="100" max="300" value="100" aria-label="Zoom"><span class="note">+</span></div><button class="btn ghost" id="reset">Recentrer la photo</button></div>
+      <div class="step"><b><span class="n">2</span>Ton nom</b><input type="text" id="name" maxlength="32" placeholder="PRÉNOM NOM" autocomplete="name"></div>
+      <div class="step"><b><span class="n">3</span>Télécharger</b>
+        <button class="btn main" id="dl2" disabled>Version WhatsApp</button>
+        <button class="btn sec" id="dl" disabled>Version HD (impression)</button>
+        <p class="msg" id="msg" aria-live="polite"></p>
+        <p class="note">Ta photo reste sur ton téléphone : elle n'est envoyée nulle part.</p></div>
+    </div>
+  </div>
+</div>
+<script>
+{
+// Repères en pixels du cadre d'origine (930 × 895)
+const FW=930,FH=895,HD=3,WIN={x:102,y:0,w:748,h:715},PLATE={x0:25,y0:650,x1:350,y1:707};
+const $=id=>document.getElementById(id);
+const cv=$('cv'),pctx=cv.getContext('2d'),msg=$('msg'),dl=$('dl'),dl2=$('dl2'),grab=$('grab'),prev=$('prev');
+const PS=(window.devicePixelRatio||1)>1?2:1;cv.width=FW*PS;cv.height=FH*PS;
+const touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+const frame=new Image();frame.decoding='async';frame.src='cadre.webp';
+let photo=null,zoom=1,ox=0,oy=0,downloads=null,blobs={},job=0,timer=null,raf=0;
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function home(){zoom=1;ox=0;const k=Math.max(WIN.w/photo.width,WIN.h/photo.height),ph=photo.height*k;oy=ph>WIN.h?(ph-WIN.h)/2*.92:0;$('zoom').value=100}
+function nm(){return ($('name').value.trim()||'PRÉNOM NOM').toUpperCase()}
+function spaced(ctx,t,sp){let w=0;for(const ch of t)w+=ctx.measureText(ch).width;return w+sp*(t.length-1)}
+function render(ctx,S){
+  ctx.save();ctx.scale(S,S);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,FW,FH);
+  const cx=WIN.x+WIN.w/2,cy=WIN.y+WIN.h/2;
+  if(photo){const k=Math.max(WIN.w/photo.width,WIN.h/photo.height)*zoom,pw=photo.width*k,ph=photo.height*k;
+    ctx.filter='brightness(1.06) contrast(1.05) saturate(1.04)';ctx.drawImage(photo,cx-pw/2+ox,cy-ph/2+oy,pw,ph);ctx.filter='none'}
+  else{const g=ctx.createLinearGradient(0,0,0,WIN.h);g.addColorStop(0,'#dbe7fa');g.addColorStop(1,'#9fbbe8');ctx.fillStyle=g;ctx.fillRect(WIN.x,0,WIN.w,WIN.h+20);
+    ctx.fillStyle='#7896c8';ctx.beginPath();ctx.arc(cx+40,250,90,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(cx+40,560,190,190,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#46649f';ctx.font='800 26px Montserrat, sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('TA PHOTO ICI',cx+40,120)}
+  // dégradé sombre en bas pour lire le nom et « J'y serai ! »
+  const g=ctx.createLinearGradient(0,560,0,735);g.addColorStop(0,'rgba(4,14,55,0)');g.addColorStop(.5,'rgba(4,14,55,.14)');g.addColorStop(1,'rgba(4,14,55,.45)');ctx.fillStyle=g;ctx.fillRect(0,560,FW,175);
+  if(frame.complete&&frame.naturalWidth)ctx.drawImage(frame,0,0,FW,FH);
+  // plaque du nom : ombre, blanc, bande verte
+  const P=PLATE,pw=P.x1-P.x0,phh=P.y1-P.y0;
+  ctx.save();ctx.shadowColor='rgba(3,12,45,.45)';ctx.shadowBlur=14*S;ctx.shadowOffsetY=6*S;ctx.fillStyle='#fff';rr(ctx,P.x0,P.y0,pw,phh,12);ctx.fill();ctx.restore();
+  ctx.save();rr(ctx,P.x0,P.y0,pw,phh,12);ctx.clip();ctx.fillStyle='#0b8a55';ctx.fillRect(P.x0,P.y0,12,phh);ctx.restore();
+  const n=nm(),tx0=P.x0+12,avail=(P.x1-tx0)*.84;let fs=34,sp=2;
+  do{ctx.font=`800 ${fs}px Montserrat, sans-serif`;sp=fs*.06;if(spaced(ctx,n,sp)<=avail)break;fs-=.5}while(fs>12);
+  let x=(tx0+P.x1)/2-spaced(ctx,n,sp)/2;ctx.fillStyle=$('name').value.trim()?'#0a1e5a':'#9aa7c4';ctx.textAlign='left';ctx.textBaseline='middle';
+  for(const ch of n){ctx.fillText(ch,x,(P.y0+P.y1)/2+1);x+=ctx.measureText(ch).width+sp}
+  ctx.restore()}
+function status(){
+  if(!photo){msg.textContent='Choisis d\'abord ta photo.';return}
+  if(!$('name').value.trim()){msg.textContent='Écris ton nom.';return}
+  msg.textContent=blobs.hd?'Ton affiche est prête !':'Préparation de ton affiche…'}
+function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{render(pctx,PS);status()});
+  blobs={};dl.disabled=dl2.disabled=true;$('out').style.display='none';
+  clearTimeout(timer);if(photo)timer=setTimeout(build,600)}
+function toBlob(c,q){return new Promise(r=>c.toBlob(r,'image/jpeg',q))}
+async function build(){const my=++job;
+  let c=document.createElement('canvas');c.width=FW*HD;c.height=FH*HD;render(c.getContext('2d'),HD);
+  const hd=await toBlob(c,.93);if(my!==job){c.width=c.height=0;return}
+  const w=document.createElement('canvas');w.width=1600;w.height=Math.round(1600*FH/FW);const x=w.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,w.width,w.height);
+  c.width=c.height=0;c=null;const wa=await toBlob(w,.94);w.width=w.height=0;if(my!==job)return;
+  if(!hd||!wa){msg.textContent='Ton appareil n\'a pas pu préparer l\'image. Réessaie avec une photo plus petite.';return}
+  blobs={hd,wa};dl.disabled=dl2.disabled=false;status()}
+frame.onload=draw;
+document.fonts&&document.fonts.load('800 30px Montserrat').then(draw).catch(()=>{});
+$('file').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=new Image();
+  im.onload=()=>{photo=im;home();$('adj').hidden=false;$('hintp').hidden=false;grab.hidden=false;$('flab').textContent='Changer de photo';draw()};
+  im.onerror=()=>{msg.textContent='Cette image ne peut pas être lue. Essaie une photo JPG ou PNG.'};im.src=URL.createObjectURL(f)};
+$('name').addEventListener('input',draw);
+$('zoom').addEventListener('input',e=>{zoom=e.target.value/100;draw()});
+$('reset').onclick=()=>{if(photo)home();draw()};
+let dr=null;
+grab.addEventListener('pointerdown',e=>{if(!photo)return;e.preventDefault();grab.classList.add('on');dr={x:e.clientX,y:e.clientY,ox,oy,k:FW/prev.clientWidth};try{grab.setPointerCapture(e.pointerId)}catch(_){}$('hintp').hidden=true});
+grab.addEventListener('pointermove',e=>{if(!dr)return;e.preventDefault();ox=dr.ox+(e.clientX-dr.x)*dr.k;oy=dr.oy+(e.clientY-dr.y)*dr.k;draw()});
+for(const ev of ['pointerup','pointercancel'])grab.addEventListener(ev,()=>{dr=null;grab.classList.remove('on')});
+grab.addEventListener('wheel',e=>{if(!photo)return;e.preventDefault();zoom=Math.min(3,Math.max(1,zoom*(e.deltaY<0?1.06:1/1.06)));$('zoom').value=Math.round(zoom*100);draw()},{passive:false});
+function fname(sfx){const n=$('name').value.trim().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');return 'Jy-serai-Centenaire'+(n?'-'+n:'')+sfx+'.jpg'}
+function showBelow(b){$('outimg').src=URL.createObjectURL(b);$('out').style.display='block'}
+function give(b,sfx){if(!b)return;const name=fname(sfx);showBelow(b);
+  if(downloads){downloads.save({filename:name,data:b}).then(()=>{msg.textContent='Affiche téléchargée !'}).catch(e=>{msg.textContent=e&&e.code=='declined'?'Téléchargement annulé.':'Ton affiche est juste en dessous : appuie longuement dessus pour l\'enregistrer.'});return}
+  let file=null;try{file=new File([b],name,{type:'image/jpeg'})}catch(_){}
+  if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).then(()=>{msg.textContent='Choisis « Enregistrer l\'image » pour la mettre dans tes photos.'}).catch(()=>{msg.textContent='Ton affiche est juste en dessous : appuie longuement dessus puis « Enregistrer ».'});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
+  msg.textContent='Affiche téléchargée. Elle est aussi juste en dessous.'}
+dl.onclick=()=>give(blobs.hd,'-HD');dl2.onclick=()=>give(blobs.wa,'-WhatsApp');
+draw();
+(async()=>{try{downloads=window.claude?await window.claude.use('downloads'):null}catch(e){downloads=null}})();
+}
+</script>
+</body>
+</html>
