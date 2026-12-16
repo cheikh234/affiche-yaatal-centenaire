@@ -32,7 +32,7 @@ h1 span{color:#d32626}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 .prev{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(5,20,70,.25);background:#fff;touch-action:auto}
 .prev canvas{display:block;width:100%;height:auto}
-#grab{position:absolute;left:10.97%;top:0;width:80.43%;height:79.9%;cursor:grab;touch-action:none}
+#grab{position:absolute;left:10.97%;top:0;width:80.43%;height:84.6%;cursor:grab;touch-action:none}
 #grab.on{cursor:grabbing}
 .hint{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;pointer-events:none;white-space:nowrap}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
@@ -78,12 +78,12 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <script>
 {
 // Repères en pixels du cadre d'origine (930 × 895)
-const FW=930,FH=895,HD=3,WIN={x:102,y:0,w:748,h:715},PLATE={x0:25,y0:650,x1:350,y1:707};
+const FW=930,FH=895,HD=3,WIN={x:102,y:0,w:748,h:757},PLATE={x0:25,y0:680,x1:350,y1:737};
 const $=id=>document.getElementById(id);
 const cv=$('cv'),pctx=cv.getContext('2d'),msg=$('msg'),dl=$('dl'),grab=$('grab'),prev=$('prev');
 const PS=(window.devicePixelRatio||1)>1?2:1;cv.width=FW*PS;cv.height=FH*PS;
 const touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
-const frame=new Image();frame.decoding='async';frame.src='cadre-v6.webp';
+const frame=new Image();frame.decoding='async';frame.src='cadre-v7.webp';
 let photo=null,zoom=1,ox=0,oy=0,downloads=null,blobs={},job=0,timer=null,raf=0;
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function home(){zoom=1;ox=0;const k=Math.max(WIN.w/photo.width,WIN.h/photo.height),ph=photo.height*k;oy=ph>WIN.h?(ph-WIN.h)/2*.92:0;$('zoom').value=100}
@@ -99,7 +99,7 @@ function render(ctx,S){
     ctx.fillStyle='#7896c8';ctx.beginPath();ctx.arc(cx+40,250,90,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(cx+40,560,190,190,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#46649f';ctx.font='800 26px Montserrat, sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('TA PHOTO ICI',cx+40,120)}
   // dégradé sombre en bas pour lire le nom et « J'y serai ! »
-  const g=ctx.createLinearGradient(0,560,0,735);g.addColorStop(0,'rgba(4,14,55,0)');g.addColorStop(.5,'rgba(4,14,55,.14)');g.addColorStop(1,'rgba(4,14,55,.45)');ctx.fillStyle=g;ctx.fillRect(0,560,FW,175);
+  const g=ctx.createLinearGradient(0,590,0,760);g.addColorStop(0,'rgba(4,14,55,0)');g.addColorStop(.5,'rgba(4,14,55,.14)');g.addColorStop(1,'rgba(4,14,55,.45)');ctx.fillStyle=g;ctx.fillRect(0,590,FW,170);
   if(frame.complete&&frame.naturalWidth)ctx.drawImage(frame,0,0,FW,FH);
   // plaque du nom : ombre, blanc, bande verte
   const P=PLATE,pw=P.x1-P.x0,phh=P.y1-P.y0;
